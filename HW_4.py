@@ -77,7 +77,8 @@ print(len(burstSpikes), "spikes")
 fig, axs = plt.subplots(2, 1, figsize=(11, 5), sharex=True)
 axs[0].plot(rBurst[:10000], color="gray"); axs[0].set_ylabel("r(t) [Hz]")
 axs[1].eventplot(burstSpikes[burstSpikes < 10000], colors="k"); axs[1].set_yticks([])
-axs[1].set_xlabel("Time [ms]"); axs[0].set_title("Bursty neuron – first 10 s", loc="left")
+axs[1].set_xlabel("Time [ms]")
+axs[0].set_title("Bursty neuron – first 10 s", loc="left")
 plt.tight_layout()
 plt.show()
 
@@ -88,7 +89,9 @@ print("CV =", round(isi.std() / isi.mean(), 2))
 plt.figure(figsize=(7, 4))
 plt.hist(isi, bins=np.logspace(0.2, 3.5, 40), color="k")
 plt.xscale("log")
-plt.xlabel("ISI [ms] (log scale)"); plt.ylabel("Count"); plt.title("ISI histogram", loc="left")
+plt.xlabel("ISI [ms] (log scale)")
+plt.ylabel("Count")
+plt.title("ISI histogram", loc="left")
 plt.show()
 
 
@@ -124,12 +127,14 @@ for col, mode in enumerate(["excite", "inhibit"]):
     axs[1, col].bar(lags, cGA / (len(gen) * dt), width=1, color="gray")
     axs[1, col].set_title(f"{mode}: generator vs A (check)", loc="left")
     for ax in axs[:, col]:
-        ax.set_xlabel("Lag [ms]"); ax.set_ylabel("Rate [spikes/s]")
+        ax.set_xlabel("Lag [ms]")
+        ax.set_ylabel("Rate [spikes/s]")
 axs[0, 1].set_ylim(50, None)   # zoom in
 plt.tight_layout()
 plt.show()
 
 # ----------------------------------------------------------------------------
+
 T = 600
 n = int(T / dt)
 genLong = generatePoiSpikes(10, dt, n, tRef=0.001)
@@ -139,5 +144,7 @@ lags, c = xcorr(toBinary(A, n), toBinary(B, n), 50)
 plt.figure(figsize=(8, 3))
 plt.bar(lags, c / (len(A) * dt), width=1, color="k")
 plt.ylim(55, None)
-plt.xlabel("Lag [ms]"); plt.ylabel("Rate [spikes/s]"); plt.title("inhibit, 600 s: A vs B", loc="left")
+plt.xlabel("Lag [ms]")
+plt.ylabel("Rate [spikes/s]")
+plt.title("inhibit, 600 s: A vs B", loc="left")
 plt.show()
