@@ -6,7 +6,7 @@ np.random.seed(4)
 dt = 0.001   # 1 ms bins [s]
 
 def generatePoiSpikes(r, dt, totalSize, tRef=0):
-    spikeTrain = np.flatnonzero(np.random.rand(totalSize) < r * dt) * (dt * 1000)  # in ms
+    spikeTrain = np.flatnonzero(np.random.rand(totalSize) < r * dt) * (dt * 1000)  # ms
     if tRef == 0:
         return spikeTrain
     kept = []
@@ -22,11 +22,11 @@ def generatePoiSpikes(r, dt, totalSize, tRef=0):
 
 def toBinary(spikes_ms, n):
     x = np.zeros(n)
-    x[spikes_ms.astype(int)] = 1      # spike times are whole ms -> bin index
+    x[spikes_ms.astype(int)] = 1
     return x
 
 def xcorr(a, b, maxLag):
-    # c[k] = number of spike pairs with b firing k ms after a,  k = -maxLag..maxLag
+    # c[k] = number of spike pairs
     c = correlate(b, a, method="fft")
     mid = len(a) - 1
     return np.arange(-maxLag, maxLag + 1), np.round(c[mid - maxLag: mid + maxLag + 1])
@@ -63,7 +63,6 @@ for ax, y, title in zip(axs, [C, rate, unbiased, prob], titles):
 axs[-1].set_xlabel("Lag [ms]")
 plt.tight_layout()
 plt.show()
-
 
 # 1c
 T = 100
@@ -103,7 +102,6 @@ print(len(gen), "generator spikes")
 
 #2b
 def makePair(gen, n, delay=1, mode="excite", dur=5):
-    # delay and dur in ms. Rate is changed for `dur` ms, starting `delay` ms after each generator spike
     kernel = np.r_[np.zeros(delay), np.ones(dur)]
     affected = np.convolve(toBinary(gen, n), kernel)[:n] > 0
     if mode == "excite":
@@ -113,7 +111,6 @@ def makePair(gen, n, delay=1, mode="excite", dur=5):
     A = generatePoiSpikes(r, dt, n, tRef=0.001)
     B = generatePoiSpikes(r, dt, n, tRef=0.001)
     return A, B
-
 
 # 2c
 fig, axs = plt.subplots(2, 2, figsize=(12, 7))
@@ -128,7 +125,7 @@ for col, mode in enumerate(["excite", "inhibit"]):
     axs[1, col].set_title(f"{mode}: generator vs A (check)", loc="left")
     for ax in axs[:, col]:
         ax.set_xlabel("Lag [ms]"); ax.set_ylabel("Rate [spikes/s]")
-axs[0, 1].set_ylim(50, None)   # zoom in: the inhibition peak is small
+axs[0, 1].set_ylim(50, None)   # zoom in
 plt.tight_layout()
 plt.show()
 
