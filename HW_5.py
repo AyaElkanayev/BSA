@@ -1,4 +1,3 @@
-
 import numpy as np, scipy.io as sio, matplotlib.pyplot as plt
 
 # one row per trial, spike times in ms
@@ -52,11 +51,10 @@ for a, title in zip(ax, ['(i) time to peak: rate / peak', '(ii) absolute amplitu
     a.set_xlim(-100, 300); a.set_title(title); a.set_xlabel('Time (ms)')
 
 # Q2
-
 X, Y = (np.minimum(M, 1) for M in M1)
 p1, p2 = X.mean(0), Y.mean(0)                    # PSTHs as spike probabilities
 raw = X.T @ Y / nTr                              # P(spike N1 at t1 and N2 at t2)
-norm = (raw - np.outer(p1, p2)) / np.sqrt(np.outer(p1 * (1 - p1), p2 * (1 - p2)))  # short way
+norm = (raw - np.outer(p1, p2)) / np.sqrt(np.outer(p1 * (1 - p1), p2 * (1 - p2)))
 norm = np.nan_to_num(norm)
 
 W = 10                                           # coincidence band: |t1 - t2| <= 10 ms
@@ -72,7 +70,6 @@ def plot_jpsth(J, title, cmap, vmax, vmin, coinc):
     plt.figure(); plt.plot(t, coinc, color='gray', lw=.5)
     plt.plot(t, np.convolve(coinc, kernel, 'same'), 'k')
     plt.xlabel('Time (ms)'); plt.title('Coincidence histogram - ' + title)
-
 plot_jpsth(raw, 'raw JPSTH', 'viridis', np.percentile(raw, 99.8), 0, (raw * band).sum(1))
 plot_jpsth(norm, 'normalized JPSTH', 'RdBu_r', .05, -.05, (norm * band).sum(1) / band.sum(1))
 plt.show()
